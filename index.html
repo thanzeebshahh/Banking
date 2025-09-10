@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Bank</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-teal-50 font-sans text-gray-800">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-md sticky top-0 z-50">
+    <div class="max-w-screen-xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="./index.html" class="flex items-center space-x-3">
+        <img src="https://static.vecteezy.com/system/resources/previews/013/948/615/non_2x/bank-icon-logo-design-vector.jpg"
+          class="h-10" alt="Logo" />
+        <span class="text-2xl font-bold text-teal-700">My Bank</span>
+      </a>
+      <div class="hidden md:flex space-x-6 text-sm font-medium">
+        <a href="./index.html" class="hover:text-orange-500 transition">Home</a>
+        <a href="./login.html" class="hover:text-orange-500 transition">Login</a>
+        <a href="./register.html" class="hover:text-orange-500 transition">Register</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero Section -->
+  <section class="bg-gradient-to-br from-teal-100 to-orange-50 py-20">
+    <div class="max-w-screen-xl mx-auto grid md:grid-cols-2 gap-10 items-center px-6">
+      <!-- Text -->
+      <div>
+        <h1 class="text-5xl font-extrabold bg-gradient-to-r from-teal-600 to-orange-500 text-transparent bg-clip-text mb-6">
+          Making Banking Easier
+        </h1>
+        <p class="text-lg text-gray-700 mb-6">Your finances, powered by security and simplicity.</p>
+        <a href="./register.html">
+          <button
+            class="px-6 py-3 bg-teal-600 text-white font-semibold rounded-full shadow-md hover:bg-orange-500 transition-all">
+            Open an Account
+          </button>
+        </a>
+      </div>
+      <!-- Image -->
+      <div>
+        <img src="https://img.etimg.com/thumb/width-1200,height-900,imgsize-109711,resizemode-75,msid-48535496/industry/banking/finance/banking/meet-the-five-persons-tasked-with-reviving-public-sector-banking-in-india.jpg"
+          class="rounded-xl shadow-xl hover:scale-105 transition-transform duration-300" alt="Banking Illustration" />
+      </div>
+    </div>
+  </section>
+
+  <!-- Services -->
+  <section class="py-16 bg-white">
+    <div class="max-w-screen-xl mx-auto text-center px-6">
+      <h2 class="text-3xl font-bold text-teal-700 mb-12">Our Services</h2>
+      <div class="grid md:grid-cols-3 gap-8">
+        <!-- Card 1 -->
+        <div class="p-6 bg-orange-50 rounded-xl shadow hover:shadow-lg transition hover:-translate-y-1">
+          <div class="flex justify-center mb-4">
+            <svg class="w-10 h-10 text-orange-500" fill="none" stroke="currentColor" stroke-width="2"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M12 4.5v15m7.5-7.5h-15" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Instant Transfers</h3>
+          <p class="text-sm text-gray-600">Send and receive money instantly—no fees, no wait.</p>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="p-6 bg-orange-50 rounded-xl shadow hover:shadow-lg transition hover:-translate-y-1">
+          <div class="flex justify-center mb-4">
+            <svg class="w-10 h-10 text-teal-500" fill="none" stroke="currentColor" stroke-width="2"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M12 8c-1.1 0-2 .9-2 2v2h-2v6h12v-6h-2v-2c0-1.1-.9-2-2-2h-4z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Secure Payments</h3>
+          <p class="text-sm text-gray-600">Make reliable, fast, and secure payments every time.</p>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="p-6 bg-orange-50 rounded-xl shadow hover:shadow-lg transition hover:-translate-y-1">
+          <div class="flex justify-center mb-4">
+            <svg class="w-10 h-10 text-teal-500" fill="none" stroke="currentColor" stroke-width="2"
+              viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round"
+                d="M3 10h18M5 6h14a2 2 0 012 2v10a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2z" />
+            </svg>
+          </div>
+          <h3 class="text-xl font-semibold mb-2">Online Banking</h3>
+          <p class="text-sm text-gray-600">Manage your account anytime, anywhere—hassle-free.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Reviews -->
+  <section class="py-14 bg-teal-100">
+    <div class="max-w-screen-lg mx-auto px-6 text-center">
+      <h2 class="text-2xl font-bold text-teal-800 mb-10">What Our Users Say</h2>
+      <div class="space-y-8">
+        <!-- Review 1 -->
+        <div class="flex flex-col md:flex-row items-center md:space-x-6 text-left">
+          <img src="https://img.freepik.com/free-photo/portrait-handsome-smiling-stylish-hipster-lambersexual-model-sexy-man-dressed-tshirt-jeans-fashion-male-isolated-blue-wall-studio_158538-26731.jpg?semt=ais_hybrid&w=740&q=80" alt="Customer"
+            class="w-16 h-16 rounded-full border-4 border-orange-400 shadow">
+          <div class="bg-white p-4 rounded-xl shadow-sm mt-3 md:mt-0">
+            <p class="italic text-gray-700">"Simple and smooth transactions. Support is excellent."</p>
+            <h3 class="mt-2 font-semibold text-gray-900">Gustavo</h3>
+            <span class="text-sm text-gray-500">IT Professional</span>
+          </div>
+        </div>
+
+        <!-- Review 2 -->
+        <div class="flex flex-col md:flex-row-reverse items-center md:space-x-reverse md:space-x-6 text-left">
+          <img src="https://www.google.com/url?sa=i&url=https%3A%2F%2Fwww.freepik.com%2Ffree-photos-vectors%2Fwoman&psig=AOvVaw3ddkeV1OresAN9xA10ULaa&ust=1757599698567000&source=images&cd=vfe&opi=89978449&ved=0CBUQjRxqFwoTCMiYq5-vzo8DFQAAAAAdAAAAABAE" alt="Customer"
+            class="w-16 h-16 rounded-full border-4 border-teal-400 shadow">
+          <div class="bg-white p-4 rounded-xl shadow-sm mt-3 md:mt-0">
+            <p class="italic text-gray-700">"Reliable app. Perfect for managing my business accounts."</p>
+            <h3 class="mt-2 font-semibold text-gray-900">Mia Malgowa</h3>
+            <span class="text-sm text-gray-500">Entrepreneur</span>
+          </div>
+        </div>
+
+        <!-- Review 3 -->
+        <div class="flex flex-col md:flex-row items-center md:space-x-6 text-left">
+          <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQ-5kBeArBi4rDh97-6bLcVBnvYCvucbO6gXw&s" alt="Customer"
+            class="w-16 h-16 rounded-full border-4 border-orange-400 shadow">
+          <div class="bg-white p-4 rounded-xl shadow-sm mt-3 md:mt-0">
+            <p class="italic text-gray-700">"User-friendly dashboard and secure features."</p>
+            <h3 class="mt-2 font-semibold text-gray-900">Aswathy Chopra</h3>
+            <span class="text-sm text-gray-500">Freelancer</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+
+
+<footer class="bg-blue-100 py-6 mt-12 text-center text-gray-600 text-sm">
+  © 2025 Credexa. All Rights Reserved.
+</footer>
+
+
+
+
+</body>
+
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Bank - Home</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+</head>
+
+<body class="bg-amber-50 text-gray-800 font-sans">
+
+  <!-- Navbar -->
+  <nav class="bg-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto px-4 py-4 flex items-center justify-between">
+      <a href="./index.html" class="flex items-center space-x-3">
+        <img src="https://static.vecteezy.com/system/resources/previews/013/948/615/non_2x/bank-icon-logo-design-vector.jpg"
+          class="h-10" alt="Logo" />
+        <span class="text-2xl font-bold text-teal-700">My bank</span>
+      </a>
+      <div class="hidden md:flex space-x-6 text-sm font-medium">
+        <a href="./index.html" class="text-gray-700 hover:text-teal-600">Home</a>
+        <a href="./login.html" class="text-gray-700 hover:text-teal-600">Login</a>
+        <a href="./register.html" class="text-gray-700 hover:text-teal-600">Register</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Welcome Section -->
+  <div class="text-center mt-12 px-4">
+    <h1 id="welcome" class="text-4xl md:text-5xl font-extrabold text-teal-800 mb-2">Transaction</h1>
+    <p class="text-lg text-gray-600">Your secure and simple way to manage money</p>
+  </div>
+
+  <!-- Deposit & Withdraw Section -->
+  <section class="max-w-6xl mx-auto grid grid-cols-1 md:grid-cols-2 gap-10 mt-12 px-6">
+    <!-- Deposit Card -->
+    <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition">
+      <h2 class="text-2xl font-bold text-teal-700 mb-4">💰 Deposit</h2>
+      <form class="space-y-4">
+        <input type="text" id="depositAmount" placeholder="Enter amount"
+          class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500" />
+        <input type="password" id="userpassword" placeholder="Enter password"
+          class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-teal-500" />
+        <button type="submit" onclick="deposit(event)"
+          class="w-full bg-teal-600 text-white py-2.5 rounded-lg hover:bg-teal-700 transition-all font-semibold shadow">
+          Deposit
+        </button>
+        <p id="depositBalance" class="text-sm text-teal-800 font-semibold mt-2"></p>
+      </form>
+    </div>
+
+    <!-- Withdraw Card -->
+    <div class="bg-white rounded-xl shadow-md p-6 hover:shadow-lg transition">
+      <h2 class="text-2xl font-bold text-amber-700 mb-4">💸 Withdraw</h2>
+      <form class="space-y-4">
+        <input type="text" id="withdrawAmount" placeholder="Enter amount"
+          class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500" />
+        <input type="password" id="withdrawpass" placeholder="Enter password"
+          class="w-full p-3 border border-gray-300 rounded-lg focus:ring-2 focus:ring-amber-500" />
+        <button type="submit" onclick="withdraw(event)"
+          class="w-full bg-amber-600 text-white py-2.5 rounded-lg hover:bg-amber-700 transition-all font-semibold shadow">
+          Withdraw
+        </button>
+        <p id="withdrawBalance" class="text-sm text-amber-800 font-semibold mt-2"></p>
+      </form>
+    </div>
+  </section>
+
+  <!-- Transaction History -->
+  <div class="max-w-6xl mx-auto mt-12 px-6">
+    <div class="bg-white rounded-xl shadow-md p-6">
+      <h2 class="text-2xl font-bold text-gray-800 mb-6">📊 Transaction History</h2>
+      <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left text-gray-700 border">
+          <thead class="bg-gray-100 text-gray-600 uppercase text-xs">
+            <tr>
+              <th class="px-6 py-3">Date</th>
+              <th class="px-6 py-3">Type</th>
+              <th class="px-6 py-3">Amount</th>
+              <th class="px-6 py-3">Balance</th>
+            </tr>
+          </thead>
+          <tbody id="tbody" class="divide-y divide-gray-200">
+            <!-- Transaction rows will appear here -->
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript -->
+  <script>
+    let accNo = localStorage.getItem("loggedInUser");
+    let userData = JSON.parse(localStorage.getItem(accNo));
+    document.getElementById("welcome").innerText = `Welcome, ${userData.name}`;
+
+    let balance = Number(localStorage.getItem("balance")) || 0;
+    updateBalanceUI();
+
+    function deposit(event) {
+      event.preventDefault();
+      let amount = parseFloat(depositAmount.value.trim());
+      if (isNaN(amount) || userpassword.value.trim() === '') {
+        alert("Please enter a valid amount and password.");
+        return;
+      }
+      if (userpassword.value === userData.password) {
+        balance += amount;
+        updateBalanceUI();
+        addTransaction("Deposit", amount.toFixed(2));
+        alert(`${amount} credited successfully!`);
+        depositAmount.value = '';
+        userpassword.value = '';
+      } else {
+        alert("Incorrect password.");
+      }
+    }
+
+    function withdraw(event) {
+      event.preventDefault();
+      let amount = parseFloat(withdrawAmount.value.trim());
+      if (isNaN(amount) || withdrawpass.value.trim() === '') {
+        alert("Please enter a valid amount and password.");
+        return;
+      }
+      if (amount > balance) {
+        alert("Insufficient funds.");
+        return;
+      }
+      if (withdrawpass.value === userData.password) {
+        balance -= amount;
+        updateBalanceUI();
+        addTransaction("Withdraw", amount.toFixed(2));
+        alert(`${amount} debited successfully!`);
+        withdrawAmount.value = '';
+        withdrawpass.value = '';
+      } else {
+        alert("Incorrect password.");
+      }
+    }
+
+    function updateBalanceUI() {
+      document.getElementById("depositBalance").innerText = "Balance: $" + balance;
+      document.getElementById("withdrawBalance").innerText = "Balance: $" + balance;
+      localStorage.setItem("balance", balance);
+    }
+
+    function addTransaction(type, amount) {
+      tbody.innerHTML += `
+        <tr>
+          <td class="px-6 py-4">${new Date().toLocaleString()}</td>
+          <td class="px-6 py-4">${type}</td>
+          <td class="px-6 py-4">$${amount}</td>
+          <td class="px-6 py-4">$${balance}</td>
+        </tr>`;
+    }
+  </script>
+
+</body>
+</html>

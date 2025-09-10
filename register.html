@@ -1,0 +1,93 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Register - My Bank</title>
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+</head>
+
+<body class="bg-gradient-to-r from-blue-300 to-blue-500 flex items-center justify-center min-h-screen">
+
+  <div class="bg-white shadow-xl rounded-2xl w-full max-w-md p-8">
+    <!-- Logo + Heading -->
+    <div class="text-center mb-6">
+      <a href="./index.html" class="flex justify-center mb-3">
+        <img src="https://t4.ftcdn.net/jpg/00/61/06/27/360_F_61062796_NF87GPnWV0fQ2LhoYNlyjev0PocRwZj9.jpg"
+          class="w-16 h-16 rounded-full shadow" alt="bank logo">
+      </a>
+      <h1 class="text-2xl font-bold text-blue-600">Create Your Account</h1>
+      <p class="text-gray-500 text-sm">Join My Bank and manage your money smarter</p>
+    </div>
+
+    <!-- Register Form -->
+    <form id="registerForm" class="space-y-5">
+
+      <!-- Name -->
+      <div>
+        <label for="username" class="block text-sm font-medium text-gray-700">Full Name</label>
+        <input type="text" id="username" placeholder="John Doe"
+          class="mt-1 w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-400 focus:border-blue-400 outline-none text-gray-700"
+          required>
+      </div>
+
+      <!-- Account Number -->
+      <div>
+        <label for="accno" class="block text-sm font-medium text-gray-700">Account Number</label>
+        <input type="text" id="accno" placeholder="Enter your account number"
+          class="mt-1 w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-400 focus:border-blue-400 outline-none text-gray-700"
+          required>
+      </div>
+
+      <!-- Password -->
+      <div>
+        <label for="password" class="block text-sm font-medium text-gray-700">Password</label>
+        <input type="password" id="password" placeholder="**"
+          class="mt-1 w-full p-3 border border-gray-300 rounded-lg shadow-sm focus:ring-2 focus:ring-blue-400 focus:border-blue-400 outline-none text-gray-700"
+          required>
+      </div>
+
+      <!-- Submit Button -->
+      <button type="submit"
+        class="w-full bg-blue-600 text-white font-semibold py-3 rounded-lg shadow-md hover:bg-blue-700 transition">
+        Create Account
+      </button>
+
+      <!-- Login Redirect -->
+      <p class="text-sm text-center text-gray-600">
+        Already have an account?
+        <a href="./login.html" class="text-blue-600 font-medium hover:underline">Login here</a>
+      </p>
+    </form>
+  </div>
+
+  <script>
+    const form = document.getElementById("registerForm");
+
+    form.addEventListener("submit", function (e) {
+      e.preventDefault();
+
+      const bankDetails = {
+        name: username.value.trim(),
+        accNo: accno.value.trim(),
+        password: password.value.trim()
+      };
+
+      if (!bankDetails.name || !bankDetails.accNo || !bankDetails.password) {
+        alert(" Please fill in all fields");
+        return;
+      }
+
+      if (localStorage.getItem(bankDetails.accNo)) {
+        alert(" Account already exists!");
+      } else {
+        localStorage.setItem(bankDetails.accNo, JSON.stringify(bankDetails));
+        alert(" Account created successfully!");
+        window.location.href = "login.html";
+      }
+    });
+  </script>
+
+</body>
+</html>
